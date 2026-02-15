@@ -10,8 +10,10 @@ class HomeController extends Controller
     public function index()
     {
         $categories = Category::all();
-        $posts = Post::all();
+         $posts = Post::when(request('category_id'), function ($query) { 
+            $query->where('category_id', request('category_id'));
+        })->latest()->get();
 
-        return view('home', ['categories' => $categories]);
-    }
+        return view('home', compact('categories', 'posts'));
+}
 }
